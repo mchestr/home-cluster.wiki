@@ -1,8 +1,9 @@
 PiKVM Setup
 
+1. Update passwords. [doc](https://docs.pikvm.org/first_steps/)
 1. Setup [CertBot](https://docs.pikvm.org/letsencrypt/)
 
-2. Create `/etc/kvmd/override.yaml`
+1. Create `/etc/kvmd/override.yaml`
 
 ```
 kvmd:
@@ -95,7 +96,7 @@ kvmd:
                 - ["#k8s-3", server3_led, server3_switch|Switch]
 ```
 
-3. Apply custom EDID to `/etc/kvmd/tc358743-edid.hex`. [doc](https://docs.pikvm.org/edid/)
+1. Apply custom EDID to `/etc/kvmd/tc358743-edid.hex`. [doc](https://docs.pikvm.org/edid/)
 
 ```
 00FFFFFFFFFFFF005262888800888888
