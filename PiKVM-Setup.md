@@ -157,6 +157,13 @@ scrape_configs:
         target_label: hostname
 ```
 
+Start the service
+
+```
+systemctl daemon-reload
+systemctl start promtail.service
+```
+
 1. Install Node Exporter
 
 ```
