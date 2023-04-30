@@ -116,3 +116,50 @@ F0B400000018E01500A0400016303020
 00000000000000000000000000000000
 00000000000000000000000000000045
 ```
+
+1. Install promtail
+
+Override systemd service
+
+```
+mkdir -p /etc/systemd/system/promtail.service.d/
+cat >/etc/systemd/system/promtail.service.d/override.conf <<EOL
+[Service]
+Type=simple
+ExecStart=
+ExecStart=/usr/bin/promtail -config.file /etc/loki/promtail.yaml
+EOL
+```
+
+Replace `/etc/loki/promtail.yaml`
+```
+server:
+  log_level: info
+  disable: true
+
+client:
+  url: "https://loki.${SECRET_CLUSTER_DOMAIN}/loki/api/v1/push"
+
+positions:
+  filename: /tmp/positions.yaml
+
+scrape_configs:
+  - job_name: journal
+    journal:
+      path: /run/log/journal
+      max_age: 12h
+      labels:
+        job: systemd-journal
+    relabel_configs:
+      - source_labels: ["__journal__systemd_unit"]
+        target_label: unit
+      - source_labels: ["__journal__hostname"]
+        target_label: hostname
+```
+
+1. Install Node Exporter
+
+```
+pacman -S prometheus-node-exporter
+systemctl enable --now prometheus-node-exporter
+```
